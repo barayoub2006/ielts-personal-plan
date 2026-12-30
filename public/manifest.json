@@ -1,0 +1,19 @@
+{
+  "name": "IELTS Personal AI — Custom Study Plan",
+  "short_name": "IELTS AI",
+  "description": "Build your own personalized IELTS roadmap from your target band, exam date, level, weak areas & daily study hours.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
