@@ -1,10 +1,7 @@
-const CACHE_NAME = 'ielts-personal-ai-v1';
+const CACHE_NAME = 'ielts-personal-ai-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html', './manifest.json', './icon.svg']).catch(() => {}))
-  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -20,6 +17,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // NEVER cache API license/payment endpoints! Always hit server for live verification.
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(event.request)
@@ -30,6 +29,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(event.request))
   );
 });
